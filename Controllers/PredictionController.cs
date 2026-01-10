@@ -1,5 +1,6 @@
 ﻿using Microsoft.AspNetCore.Mvc;
 using Microsoft.ML;
+
 using static Turansche_Lorena_Lab4_1_.PricePredictionModel;
 namespace Price_Prediction.Controllers
 {
@@ -17,6 +18,7 @@ namespace Price_Prediction.Controllers
             ModelOutput result = predEngine.Predict(input);
             ViewBag.Price = result.Score;
             return View(input);
+
         }
     }
 }
