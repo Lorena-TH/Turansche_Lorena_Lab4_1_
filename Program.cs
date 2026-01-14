@@ -1,6 +1,10 @@
 using Microsoft.EntityFrameworkCore;
 using Turansche_Lorena_Lab4_1_.Data;
+
+
 var builder = WebApplication.CreateBuilder(args);
+
+
 builder.Services.AddDbContext<AppDbContext>(options =>
 options.UseSqlServer(
 builder.Configuration.GetConnectionString("DefaultConnection")));

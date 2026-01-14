@@ -11,6 +11,6 @@ namespace Turansche_Lorena_Lab4_1_.Data
         {
         }
 
-        public DbSet<PredictionHistory> PredictionHistory { get; set; }
+        public DbSet<PredictionHistory> PredictionHistories { get; set; }
     }
 }

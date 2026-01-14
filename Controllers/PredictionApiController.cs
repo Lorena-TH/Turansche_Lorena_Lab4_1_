@@ -1,6 +1,8 @@
 ﻿using System;
 using System.Linq;
+using System.Threading.Tasks; 
 using Microsoft.AspNetCore.Mvc;
+using Microsoft.EntityFrameworkCore; 
 using Turansche_Lorena_Lab4_1_.Data;
 using Turansche_Lorena_Lab4_1_.Models;
 
@@ -16,34 +18,38 @@ namespace Turansche_Lorena_Lab4_1_.Controllers
         {
             _context = context;
         }
+
+        // GET: api/PredictionApi
         [HttpGet]
-        public IActionResult GetPredictions()
+        public async Task<IActionResult> GetPredictions()
         {
-            if (_context.PredictionHistory == null)
+            if (_context.PredictionHistories == null)
             {
-                return NotFound("Tabelul PredictionHistory nu exista.");
+                return NotFound("Tabelul PredictionHistory nu există.");
             }
 
-            return Ok(_context.PredictionHistory.ToList());
+           
+            return Ok(await _context.PredictionHistories.ToListAsync());
         }
 
-        // Metoda DELETE: Sterge dupa ID
+        // DELETE: api/PredictionApi/5
         [HttpDelete("{id}")]
-        public IActionResult DeletePrediction(int id)
+        public async Task<IActionResult> DeletePrediction(int id)
         {
-            if (_context.PredictionHistory == null)
+            if (_context.PredictionHistories == null)
             {
                 return NotFound();
             }
 
-            var prediction = _context.PredictionHistory.Find(id);
+            var prediction = await _context.PredictionHistories.FindAsync(id);
             if (prediction == null)
             {
                 return NotFound($"Predicția cu ID-ul {id} nu a fost găsită.");
             }
 
-            _context.PredictionHistory.Remove(prediction);
-           // _context.SaveChanges();
+            _context.PredictionHistories.Remove(prediction);
+
+            await _context.SaveChangesAsync();
 
             return Ok($"Predicția cu ID-ul {id} a fost ștearsă.");
         }

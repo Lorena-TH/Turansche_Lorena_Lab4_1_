@@ -5,6 +5,8 @@ using System;
 using System.Linq;
 using System.IO;
 using System.Collections.Generic;
+using System.ComponentModel.DataAnnotations; // <--- 1. AM ADĂUGAT ASTA (OBLIGATORIU)
+
 namespace Turansche_Lorena_Lab4_1_
 {
     public partial class PricePredictionModel
@@ -23,16 +25,22 @@ namespace Turansche_Lorena_Lab4_1_
             [ColumnName(@"rate_code")]
             public float Rate_code { get; set; }
 
+            // --- 2. VALIDARE PASAGERI (Sarcina 1) ---
             [LoadColumn(2)]
             [ColumnName(@"passenger_count")]
+            [Range(1, 6, ErrorMessage = "Numărul de pasageri trebuie să fie între 1 și 6.")]
             public float Passenger_count { get; set; }
 
+            // (Opțional) Putem valida și timpul să fie pozitiv
             [LoadColumn(3)]
             [ColumnName(@"trip_time_in_secs")]
+            [Range(1, 20000, ErrorMessage = "Timpul trebuie să fie pozitiv.")]
             public float Trip_time_in_secs { get; set; }
 
+            // --- 3. VALIDARE DISTANȚĂ (Sarcina 1) ---
             [LoadColumn(4)]
             [ColumnName(@"trip_distance")]
+            [Range(0.1, 1000, ErrorMessage = "Distanța trebuie să fie pozitivă.")]
             public float Trip_distance { get; set; }
 
             [LoadColumn(5)]
@@ -44,7 +52,6 @@ namespace Turansche_Lorena_Lab4_1_
             public float Fare_amount { get; set; }
 
         }
-
         #endregion
 
         /// <summary>
@@ -81,7 +88,6 @@ namespace Turansche_Lorena_Lab4_1_
             public float Score { get; set; }
 
         }
-
         #endregion
 
         private static string MLNetModelPath = Path.GetFullPath("PricePredictionModel.mlnet");
@@ -92,6 +98,7 @@ namespace Turansche_Lorena_Lab4_1_
         private static PredictionEngine<ModelInput, ModelOutput> CreatePredictEngine()
         {
             var mlContext = new MLContext();
+            // AICI AM PĂSTRAT FIX LOGICA STANDARD (Fișierul .mlnet trebuie să fie copiat în output)
             ITransformer mlModel = mlContext.Model.Load(MLNetModelPath, out var _);
             return mlContext.Model.CreatePredictionEngine<ModelInput, ModelOutput>(mlModel);
         }
